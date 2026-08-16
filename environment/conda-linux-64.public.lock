@@ -1,0 +1,38 @@
+# Exact Conda base used by glm52-sm80, with public Anaconda package URLs.
+# Recreate with: conda create --prefix <new-prefix> --file conda-linux-64.public.lock
+# platform: linux-64
+# created-by: conda 26.1.1
+# public URLs verified: 2026-08-12
+@EXPLICIT
+https://repo.anaconda.com/pkgs/main/linux-64/_libgcc_mutex-0.1-main.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/_openmp_mutex-5.1-52_gnu.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/ca-certificates-2026.7.16-h06a4308_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/ld_impl_linux-64-2.44-h9e0c5a2_3.tar.bz2
+https://repo.anaconda.com/pkgs/main/noarch/tzdata-2026c-he532380_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libgcc-15.2.0-h69a1729_8.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libgcc-ng-15.2.0-h166f726_8.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libstdcxx-15.2.0-h39759b7_8.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libzlib-1.3.2-h47b2149_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/openssl-3.5.7-h1b28b03_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/pthread-stubs-0.3-h47b2149_2.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/xorg-xorgproto-2024.1-h47b2149_2.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/xz-5.8.2-h448239c_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/bzip2-1.0.8-h5eee18b_6.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libexpat-2.8.2-h7354ed3_1.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libffi-3.4.8-h06d3fd0_3.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libnsl-2.0.0-h5eee18b_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libuuid-1.41.5-h5eee18b_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/ncurses-6.5-h7934f7d_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/xorg-libxau-1.0.12-h9b100fa_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/xorg-libxdmcp-1.1.5-h9b100fa_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/zlib-1.3.2-h47b2149_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/libxcb-1.17.0-h9b100fa_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/readline-8.3-hc2a1206_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/sqlite-3.53.2-h795bf6d_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/xorg-libx11-1.8.12-h9b100fa_1.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/tk-8.6.15-h54e0aa7_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/python-3.11.15-h17756b0_1.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/packaging-26.0-py311h06a4308_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/setuptools-83.0.0-py311h06a4308_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/linux-64/wheel-0.47.0-py311h06a4308_0.tar.bz2
+https://repo.anaconda.com/pkgs/main/noarch/pip-26.1.2-pyhc872135_0.tar.bz2

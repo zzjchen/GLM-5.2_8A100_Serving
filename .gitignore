@@ -1,0 +1,73 @@
+# Local agent state and private working notes
+/.agents/
+/.codex/
+/internal-notes/
+/AGENTS.md
+
+# Credentials and machine-local environment files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Site-local lock containing private package-mirror URLs
+/environment/conda-linux-64.lock
+
+# Model weights, datasets, evaluation output, and service logs
+/model/
+/models/
+/data/
+/datasets/
+/runs/
+/logs/
+/evaluation/configs/glm52_awq_32k.yaml
+/evaluation/configs/glm52_awq_32k_high.yaml
+/evaluation/configs/*.local.yaml
+/cache/
+/.cache/
+/.huggingface/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Python environments, caches, coverage, and build output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Notebook, editor, and OS noise
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Scheduler/runtime leftovers and failed patch artifacts
+*.sbatch
+slurm-*.out
+*.pid
+*.orig
+*.rej
+*.bak

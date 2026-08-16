@@ -1,0 +1,6 @@
+# Already present in the documented glm52-sm80 environment. Versions are pinned
+# here so the evaluation layer can also be installed independently.
+numpy==2.3.5
+openai==2.48.0
+PyYAML==6.0.3
+transformers==5.12.1

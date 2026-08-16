@@ -1,0 +1,133 @@
+schema_version: 1
+
+# Optional extension config. The four-benchmark core remains the completion
+# boundary; SimpleQA Verified and MMLU-Pro run only when named explicitly.
+suite:
+  name: self_served_optional_extended
+  role: optional_extended
+  report_title: GLM-5.2 AWQ INT4 self-served evaluation with optional extensions
+  required_benchmarks:
+    - aime_2026
+    - hmmt_feb_2026
+    - gpqa_diamond
+    - hle
+  matched_benchmarks:
+    - aime_2026
+    - hmmt_feb_2026
+    - gpqa_diamond
+  optional_benchmarks:
+    - simpleqa_verified
+    - mmlu_pro
+
+data_root: datasets/glm52-evals/v1
+model:
+  base_url_env: GLM_BASE_URL
+  base_url: http://127.0.0.1:39928/v1
+  api_key_env: GLM_API_KEY
+  api_key_default: local-vllm
+  served_model: GLM-5.2-AWQ-INT4
+  tokenizer_path: model
+  context_length: 32768
+  safety_margin_tokens: 512
+  reasoning_effort: high
+  enable_thinking: true
+  request_timeout_seconds: 3600
+  max_attempts: 3
+
+judges:
+  reasoning:
+    base_url_env: OPENROUTER_BASE_URL
+    base_url_default: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: deepseek/deepseek-v4-pro
+    reasoning_effort: high
+    temperature: 1.0
+    max_completion_tokens: 4096
+    concurrency: 16
+    request_timeout_seconds: 600
+    max_attempts: 3
+  simpleqa:
+    base_url_env: OPENROUTER_BASE_URL
+    base_url_default: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: deepseek/deepseek-v4-pro
+    temperature: 1.0
+    max_completion_tokens: 64
+    concurrency: 16
+    request_timeout_seconds: 300
+    max_attempts: 3
+
+benchmarks:
+  hle:
+    dataset: hle/normalized.jsonl
+    expected_examples: 2158
+    text_only: true
+    repeats: 1
+    metric: acc_at_1
+    scorer: hle_judge
+    concurrency: 8
+    temperature: 1.0
+    top_p: 0.95
+    max_completion_tokens: 28000
+    minimum_completion_tokens: 4096
+    official_reference_score: 0.405
+  aime_2026:
+    dataset: aime_2026/normalized.jsonl
+    expected_examples: 30
+    repeats: 10
+    metric: mean_at_10
+    scorer: reasoning_judge
+    concurrency: 8
+    temperature: 1.0
+    top_p: 0.95
+    max_completion_tokens: 28000
+    minimum_completion_tokens: 4096
+    official_reference_score: 0.992
+  hmmt_feb_2026:
+    dataset: hmmt_feb_2026/normalized.jsonl
+    expected_examples: 33
+    repeats: 10
+    metric: mean_at_10
+    scorer: reasoning_judge
+    concurrency: 8
+    temperature: 1.0
+    top_p: 0.95
+    max_completion_tokens: 28000
+    minimum_completion_tokens: 4096
+    official_reference_score: 0.925
+  gpqa_diamond:
+    dataset: gpqa_diamond/normalized.jsonl
+    expected_examples: 198
+    repeats: 10
+    metric: mean_at_10
+    scorer: exact_choice
+    concurrency: 8
+    temperature: 1.0
+    top_p: 0.95
+    max_completion_tokens: 28000
+    minimum_completion_tokens: 4096
+    official_reference_score: 0.912
+  mmlu_pro:
+    dataset: mmlu_pro/test.normalized.jsonl
+    validation_dataset: mmlu_pro/validation.normalized.jsonl
+    expected_examples: 12032
+    expected_validation_examples: 70
+    repeats: 1
+    metric: acc_at_1
+    scorer: exact_choice
+    concurrency: 16
+    temperature: 0.1
+    top_p: 0.95
+    max_completion_tokens: 24000
+    minimum_completion_tokens: 2048
+  simpleqa_verified:
+    dataset: simpleqa_verified/normalized.jsonl
+    expected_examples: 1000
+    repeats: 1
+    metric: acc_at_1
+    scorer: simpleqa_judge
+    concurrency: 16
+    temperature: 1.0
+    top_p: 1.0
+    max_completion_tokens: 8192
+    minimum_completion_tokens: 1024
